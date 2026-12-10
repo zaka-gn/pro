@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>to you — Tourisme au Maroc</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.svg" />
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div id="app-header"></div>
+  <main class="page container">
+    <section class="hero">
+      <h1>Explorez le Maroc avec <span class="accent">to you</span></h1>
+      <p data-i18n="hero.sub">Hôtels & Riads, Activités et Cafés & Restos vérifiés — réservez en un clic, gardez vos billets QR même hors-ligne.</p>
+      <div class="hero-cta">
+        <a href="hotels.html" class="btn btn-mauve" data-i18n="hero.cta1">Explorer les hébergements</a>
+        <a href="activities.html" class="btn btn-ghost" data-i18n="hero.cta2">Idées d’activités</a>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2 data-i18n="home.featured">Sélection du moment</h2>
+      <a href="hotels.html" data-i18n="home.viewAll">Tout voir</a>
+    </div>
+    <div class="grid" id="featured"></div>
+  </main>
+
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>

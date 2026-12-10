@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>to you — Espace Partenaire</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.svg" />
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div id="app-header"></div>
+  <main class="page container">
+    <h1 data-i18n="partner.title" style="margin-bottom:16px">Espace Partenaire</h1>
+    <div class="stats" id="stats"></div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="offers" data-i18n="partner.offers">Mes offres</button>
+      <button class="tab" data-tab="new" data-i18n="partner.newOffer">Nouvelle offre</button>
+      <button class="tab" data-tab="checkin" data-i18n="partner.checkin">Validation check-in</button>
+    </div>
+
+    <div id="tab-offers" class="tab-pane"></div>
+    <div id="tab-new" class="tab-pane" style="display:none">
+      <div class="form">
+        <div class="field"><label>Titre</label><input id="n-title" /></div>
+        <div class="field"><label data-i18n="common.category">Catégorie</label>
+          <select id="n-cat"><option value="hotel">Hôtel & Riad</option><option value="activity">Activité</option><option value="cafe">Café & Resto</option></select>
+        </div>
+        <div class="field"><label data-i18n="common.city">Ville</label><input id="n-city" /></div>
+        <div class="field"><label>Prix (MAD)</label><input id="n-price" type="number" min="0" /></div>
+        <div class="field"><label>Type</label><input id="n-type" placeholder="Chambre / Expérience / Café" /></div>
+        <div class="field"><label>Emoji</label><input id="n-emoji" value="📍" /></div>
+        <div class="field"><label>Description</label><textarea id="n-desc"></textarea></div>
+        <button class="btn btn-mauve btn-block" id="n-submit" data-i18n="partner.newOffer">Nouvelle offre</button>
+      </div>
+    </div>
+    <div id="tab-checkin" class="tab-pane" style="display:none">
+      <div class="form">
+        <div class="field" style="margin-bottom:12px"><label data-i18n="partner.scan">Scanner / saisir le code</label>
+          <input id="c-code" placeholder="TY-XXXXXX" /></div>
+        <button class="btn btn-mauve btn-block" id="c-submit">Valider le check-in</button>
+      </div>
+      <h3 style="margin:20px 0 10px">Réservations récentes</h3>
+      <div id="c-bookings"></div>
+    </div>
+  </main>
+  <script type="module" src="/js/partner.js"></script>
+</body>
+</html>

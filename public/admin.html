@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>to you — Super Admin</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.svg" />
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div id="app-header"></div>
+  <main class="page container">
+    <h1 data-i18n="admin.title" style="margin-bottom:16px">Super Admin</h1>
+
+    <div class="section-head"><h2 data-i18n="admin.analytics">Analytics globaux</h2></div>
+    <div class="stats" id="analytics"></div>
+
+    <div class="section-head"><h2 data-i18n="admin.queue">Validation des partenaires</h2></div>
+    <div id="queue"></div>
+
+    <div class="section-head"><h2 data-i18n="admin.toggles">Modules (Feature Toggles)</h2></div>
+    <div id="toggles"></div>
+  </main>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

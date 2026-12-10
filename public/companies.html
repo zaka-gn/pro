@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>to you — Hôtels & Entreprises au Maroc</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.svg" />
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div id="app-header"></div>
+  <main class="page container">
+    <div class="section-head" style="margin-bottom:4px">
+      <h1 data-i18n="companies.title">Hôtels & Entreprises au Maroc</h1>
+    </div>
+    <p style="color:var(--muted);max-width:70ch;margin-bottom:18px" data-i18n="companies.sub">
+      Découvrez les partenaires vérifiés de to you : hôtels, riads, activités et restos, leurs offres et leurs services.
+    </p>
+
+    <div class="filters">
+      <div class="field"><label data-i18n="common.city">Ville</label><select id="f-city"></select></div>
+      <div class="field"><label data-i18n="common.category">Catégorie</label>
+        <select id="f-cat">
+          <option value="">Toutes</option>
+          <option value="hotel">Hôtels & Riads</option>
+          <option value="activity">Activités</option>
+          <option value="cafe">Cafés & Restos</option>
+        </select>
+      </div>
+      <div class="field"><label>&nbsp;</label><button class="btn btn-mauve" id="f-reset">Reset</button></div>
+    </div>
+
+    <div class="grid" id="companies"></div>
+  </main>
+  <script type="module" src="/js/companies.js"></script>
+</body>
+</html>

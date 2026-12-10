@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>to you — Connexion</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.svg" />
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div id="app-header"></div>
+  <main class="page container" style="max-width:520px">
+    <h1 data-i18n="login.title" style="margin-bottom:6px">Connexion</h1>
+    <div class="form">
+      <div class="field">
+        <label data-i18n="login.email">Email</label>
+        <input id="email" type="email" placeholder="vous@email.com" value="salma@tourist.ma" />
+      </div>
+      <button class="btn btn-mauve btn-block" id="login-btn" data-i18n="login.go">Se connecter</button>
+
+      <div style="margin-top:22px;border-top:1px solid var(--border);padding-top:16px">
+        <div data-i18n="login.demo" style="font-weight:700;margin-bottom:10px">Comptes de démonstration</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button class="btn btn-ghost" data-demo="salma@tourist.ma" data-i18n="login.tourist">Touriste (démo)</button>
+          <button class="btn btn-ghost" data-demo="ahmed@riadnour.ma" data-i18n="login.partner">Partenaire (démo)</button>
+          <button class="btn btn-ghost" data-demo="admin@toyou.ma" data-i18n="login.admin">Admin (démo)</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>

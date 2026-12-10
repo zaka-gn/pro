@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>to you — Mon Voyage</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.svg" />
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div id="app-header"></div>
+  <main class="page container">
+    <h1 data-i18n="trips.title" style="margin-bottom:6px">Mon Voyage</h1>
+    <p style="color:var(--muted);margin-bottom:18px" data-i18n="trips.offline">Disponible hors-ligne (PWA)</p>
+    <div class="tabs">
+      <button class="tab active" data-tab="tickets" data-i18n="trips.tickets">Billets (QR)</button>
+      <button class="tab" data-tab="wishlist" data-i18n="trips.wishlist">Ma liste</button>
+      <button class="tab" data-tab="itinerary" data-i18n="trips.itinerary">Itinéraire</button>
+    </div>
+    <div id="tab-tickets" class="tab-pane"></div>
+    <div id="tab-wishlist" class="tab-pane" style="display:none"></div>
+    <div id="tab-itinerary" class="tab-pane" style="display:none"></div>
+  </main>
+  <script type="module" src="/js/trips.js"></script>
+</body>
+</html>
