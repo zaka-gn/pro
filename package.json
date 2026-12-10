@@ -1,0 +1,19 @@
+{
+  "name": "to-you-maroc",
+  "version": "1.0.0",
+  "description": "to you — intelligent Moroccan tourism ecosystem connecting tourists with verified local partners (Hotels & Riads, Activities, Cafés & Restaurants), with AI assistant, offline PWA, and 3 portals (Tourist / Partner / Super Admin).",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "qrcode": "^1.5.4"
+  }
+}

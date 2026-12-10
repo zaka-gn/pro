@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>to you — Activités</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.svg" />
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div id="app-header"></div>
+  <main class="page container" data-category="activity" data-title-key="nav.activities">
+    <div class="section-head"><h2 id="page-title"></h2></div>
+    <div class="filters">
+      <div class="field"><label data-i18n="common.city">Ville</label><select id="f-city"></select></div>
+      <div class="field"><label data-i18n="common.budget">Budget max</label><input id="f-budget" type="number" min="0" placeholder="MAD" /></div>
+      <div class="field"><label data-i18n="common.search">Rechercher</label><input id="f-q" type="text" placeholder="…" /></div>
+      <div class="field"><label>&nbsp;</label><button class="btn btn-mauve" id="f-reset">Reset</button></div>
+    </div>
+    <div class="grid" id="results"></div>
+  </main>
+  <script type="module" src="/js/listings.js"></script>
+</body>
+</html>

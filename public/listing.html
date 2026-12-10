@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>to you — Détail</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.svg" />
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div id="app-header"></div>
+  <main class="page container">
+    <div id="detail"></div>
+  </main>
+
+  <div class="modal-bg" id="booking-modal">
+    <div class="modal">
+      <button class="close" id="bm-close">✕</button>
+      <h3 id="bm-title"></h3>
+      <div class="qr-box" id="bm-qr"></div>
+      <p style="text-align:center;color:var(--muted);font-size:13px" data-i18n="listing.offlineNote">Billet sauvegardé hors-ligne — ouvrez “Mon Voyage” sans connexion.</p>
+      <a href="trips.html" class="btn btn-mauve btn-block" style="margin-top:14px" data-i18n="nav.trips">Mon Voyage</a>
+    </div>
+  </div>
+
+  <script type="module" src="/js/listing.js"></script>
+</body>
+</html>

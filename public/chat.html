@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>to you — Messages</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.svg" />
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div id="app-header"></div>
+  <main class="page container">
+    <h1 data-i18n="chat.title" style="margin-bottom:16px">Messages</h1>
+    <div class="chat-layout">
+      <div class="convo-list" id="convos"></div>
+      <div class="chat-box">
+        <div class="chat-head" id="chat-head">Sélectionnez une conversation</div>
+        <div class="chat-msgs" id="msgs"><div class="empty" style="margin:auto">💬</div></div>
+        <form class="chat-input" id="msg-form">
+          <input id="msg-input" placeholder="Écrivez un message…" autocomplete="off" />
+          <button type="submit">➤</button>
+        </form>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="/js/chat.js"></script>
+</body>
+</html>

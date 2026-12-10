@@ -1,0 +1,12 @@
+{
+  "name": "to you — Tourisme au Maroc",
+  "short_name": "to you",
+  "description": "Écosystème touristique intelligent au Maroc : Hôtels & Riads, Activités, Cafés & Restos, réservation et billets QR hors-ligne.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#7C3AED",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
