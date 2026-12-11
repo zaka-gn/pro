@@ -66,3 +66,7 @@ Le dossier `static-only/` est une version distincte sans Node.js, npm, API ni se
 - La connexion est fictive; aucune réservation ou paiement n'est envoyé à un établissement.
 
 Cette édition statique ne remplace pas le serveur complet à la racine : elle sert quand on veut uniquement les fichiers HTML, CSS et JavaScript.
+
+### Deuxième design statique
+
+`static-alt/` est une variante visuelle éditoriale (même mauve), indépendante et ouvrable par double-clic sur `static-alt/index.html`. Elle reprend les mêmes données et interactions navigateur/localStorage que `static-only/`.
