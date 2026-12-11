@@ -55,3 +55,14 @@ Le script vérifie que les modules front-end se chargent dans son environnement 
 ## IA facultative
 
 Sans configuration, le serveur fonctionne avec son moteur hors-ligne. Pour configurer un fournisseur compatible, copier `.env.example` vers `.env`, puis renseigner les variables nécessaires. Ne jamais publier `.env` ni une clé API.
+
+## Édition statique (HTML/CSS/JavaScript seulement)
+
+Le dossier `static-only/` est une version distincte sans Node.js, npm, API ni serveur :
+- Ouvrir `static-only/index.html` directement dans le navigateur.
+- Le catalogue de 131 offres est embarqué dans `static-only/data.js`.
+- Recherche, catégories, villes, favoris, connexion démo et réservations simulées sont gérés côté navigateur.
+- Favoris, profil et réservations sont conservés seulement dans le `localStorage` de ce navigateur/PC. Ils ne sont ni partagés entre personnes ni synchronisés.
+- La connexion est fictive; aucune réservation ou paiement n'est envoyé à un établissement.
+
+Cette édition statique ne remplace pas le serveur complet à la racine : elle sert quand on veut uniquement les fichiers HTML, CSS et JavaScript.
