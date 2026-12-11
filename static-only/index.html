@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#7c3aed">
+  <title>to you — Découvrez le Maroc</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="to you accueil"><span class="brand-mark">t</span><span>to you</span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <button class="nav-link active" data-view="home">Accueil</button>
+      <button class="nav-link" data-view="hotel">Hôtels & Riads</button>
+      <button class="nav-link" data-view="activity">Activités</button>
+      <button class="nav-link" data-view="cafe">Cafés & Restos</button>
+      <button class="nav-link" data-view="companies">Partenaires</button>
+    </nav>
+    <div class="top-actions">
+      <select id="language" aria-label="Langue"><option value="fr">FR</option><option value="en">EN</option><option value="ar">AR</option><option value="es">ES</option></select>
+      <button class="user-button" id="account-button">Connexion</button>
+    </div>
+  </header>
+  <main id="app" tabindex="-1"></main>
+  <footer><a class="brand" href="#home"><span class="brand-mark">t</span><span>to you</span></a><span>Découvrez le Maroc, à votre rythme.</span></footer>
+  <dialog id="modal" aria-label="Fenêtre de dialogue"></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,131 +1,72 @@
-# 🇲🇦 to you — Écosystème touristique intelligent au Maroc
+# to you — Guide du projet
 
-Plateforme web qui connecte les **touristes (soya7)** avec des **partenaires locaux vérifiés**
-(Hôtels & Riads, Activités, Cafés & Restos). Conçue selon le *Daftar Ta7amolat* :
-header moderne, 3 portails (Touriste / Partenaire / Super Admin), multi-langue + multi-devise,
-carte interactive, réservation avec billet **QR hors-ligne (PWA)**, avis vérifiés, et un
-**assistant IA** conversationnel.
+Plateforme web de découverte et réservation d'expériences au Maroc. L'interface est en **HTML, CSS et JavaScript natif**; le serveur est également en JavaScript avec Node.js/Express. Les fichiers JSON contiennent les données de démonstration.
 
-> Le nom **“to you”** résume la promesse : tout est pensé *pour vous*, le voyageur.
+## Démarrer sur son ordinateur
 
----
-
-## ✨ Fonctionnalités (Cahier des Charges couvert)
-
-**Design system** — 90 % blanc, 5 % mauve (`#7C3AED`), 5 % noir, avec **RTL automatique** en arabe.
-
-**Portail Touriste**
-- 🔎 Recherche & filtres (ville, catégorie, budget max, mot-clé) sur 3 catégories.
-- 🗺️ Carte interactive style Airbnb (liste à gauche + carte à droite, *price pins*).
-- 🎫 Réservation instantanée → code unique `TY-XXXXXX` + **QR Code** généré.
-- 📴 **Mode hors-ligne (PWA)** : billets QR, wishlist et itinéraire sauvegardés localement.
-- ❤️ Wishlist & planificateur d’itinéraire (jour par jour).
-- 💬 Messagerie directe avec le partenaire.
-- ✅ Avis vérifiés **uniquement après check-in** validé par le partenaire.
-- 🤖 Assistant IA flottant (chatbot) — détecte la langue et répond dans 5 langues.
-
-**Portail Partenaire (dashboard)**
-- Gestion des offres (création → en attente de validation admin).
-- Scanner / saisir le code billet pour **valider le check-in**.
-- Messagerie client + statistiques (offres, réservations, revenus, commission 12 %).
-
-**Portail Super Admin**
-- File d’attente de **validation manuelle des partenaires**.
-- Modèle hybride : abonnement (hôtels/riads/cafés) + commission (activités).
-- **Feature toggles** (Points de fidélité & Codes promo — **OFF par défaut**).
-- Analytics globaux (ventes, commissions, villes les plus demandées).
-
-**Internationalisation & Devises**
-- Langues : 🇫🇷 FR · 🇬🇧 EN · 🇪🇸 ES · 🇲🇦 AR (RTL). Détectée à l’inscription, changeable à tout moment.
-- Devises : MAD / EUR / USD / GBP, conversion en temps réel.
-
----
-
-## 🚀 Démarrage
+Prérequis : Node.js 18 ou plus récent.
 
 ```bash
 npm install
 npm start
 ```
 
-Ouvrez **http://localhost:3000** 🎉
+Ouvrir ensuite <http://localhost:3000>. Garder le terminal ouvert pendant l'utilisation; `Ctrl+C` arrête le serveur. Pour redémarrer plus tard, rouvrir un terminal dans le dossier du projet et lancer `npm start`.
 
-### Comptes de démonstration
-Sur `/login.html`, utilisez un bouton *démo* (ou connectez-vous avec) :
-- **Touriste** : `salma@tourist.ma`
-- **Partenaire** : `ahmed@riadkniza.ma`
-- **Admin** : `admin@toyou.ma`
+## Organisation des fichiers
 
-### Activer l’IA générative (optionnel)
+```text
+public/                 Pages HTML, styles CSS, JavaScript du navigateur et images
+  css/theme.css         Variables visuelles, layout et responsive
+  css/components.css    Styles des composants
+  js/                   Modules front-end (navigation, listings, réservations, portails)
+src/                    Serveur JavaScript Node.js + API Express
+  routes/               Routes API (auth, listings, bookings, partenaires, etc.)
+  ai/                   Assistant conversationnel (mode hors-ligne, LLM optionnel)
+  data/seed.json        Données initiales
+  data/db.json          Données persistantes locales
+```
+
+**Langages du produit :** HTML, CSS et JavaScript. Node.js exécute le JavaScript du serveur. JSON est le format de stockage des données, pas un langage de programmation. Aucun framework front-end n'est nécessaire.
+
+## Fonctionnalités
+
+- Portail visiteur : catalogue d'hôtels/riads, cafés/restaurants et activités, recherche et filtres, détails, favoris, réservations, billets QR et avis.
+- Portail partenaire : gestion des offres, réservations et check-in.
+- Portail administrateur : validation des partenaires et gestion des paramètres.
+- Interface multilingue (français, anglais, arabe et espagnol) et multi-devise.
+- PWA et assistant conversationnel. Le chatbot flottant est actuellement désactivé dans `public/js/app.js`; le code reste présent pour le réactiver.
+- Les cartes ont été retirées de l'interface.
+
+## Données et limites
+
+Le prototype utilise des fichiers JSON locaux; il ne nécessite pas de service de base de données externe. `seed.json` est la source de départ; `db.json` est utilisé et mis à jour par l'application. Pour recommencer avec les données initiales, arrêter le serveur, sauvegarder puis supprimer `src/data/db.json`; le serveur le recréera depuis `seed.json` au prochain démarrage.
+
+L'authentification est une simulation de démonstration. Ne pas exposer ce prototype publiquement avec des données personnelles ou des paiements réels sans ajouter une authentification et des protections de production.
+
+## Tests
+
 ```bash
-cp .env.example .env   # renseignez OPENAI_API_KEY (+ OPENAI_BASE_URL / OPENAI_MODEL)
-npm start
-```
-Sans clé, l’assistant utilise le **moteur hors-ligne** intégré (base de connaissances Maroc).
-Si l’appel LLM échoue, il retombe automatiquement sur le moteur hors-ligne.
-
----
-
-## 🧩 Architecture
-
-```
-public/                      # Frontend (HTML sémantique + CSS modulaire + JS Vanilla + PWA)
-  index.html hotels.html activities.html cafes.html
-  listing.html chat.html trips.html partner.html admin.html login.html
-  css/theme.css  css/components.css
-  js/ i18n · currency · store · map · ui · app · chatbot
-      home · listings · listing · trips · chat · partner · admin · login
-  manifest.json  sw.js  icon.svg
-src/
-  server.js                 # Express + static + routes
-  config.js  store.js  util.js
-  routes/
-    auth.js                 # login démo (x-user-id)
-    listings.js             # catalogue + /mine (partenaire)
-    bookings.js             # création + QR + check-in
-    messages.js             # messagerie
-    reviews.js              # avis vérifiés (gated par check-in)
-    partners.js             # inscription + validation admin + stats
-    settings.js             # feature toggles + analytics
-    chat.js                 # assistant IA (/api/chat)
-  ai/                       # moteur IA (fallback offline + LLM optionnel)
-  data/seed.json            # données de démo (users, partners, listings…)
+node smoke_test.mjs
 ```
 
-**Stockage** : JSON sur disque (`src/data/db.json`, généré depuis `seed.json`, gitignoré).
-Aucune base de données externe — le prototype tourne immédiatement.
+Le script vérifie que les modules front-end se chargent dans son environnement de test simulé.
 
-**Modèle de données** : `Users`, `Partners`, `Listings`, `Bookings`, `Messages`,
-`Reviews`, `System_Settings` (features toggles) — conforme au cahier des charges.
+## IA facultative
 
-**Sécurité (prototype)** : l’auth est simulée via un en-tête `x-user-id` (pas de vrai JWT).
-À ne pas déployer en production sans une vraie couche d’auth.
+Sans configuration, le serveur fonctionne avec son moteur hors-ligne. Pour configurer un fournisseur compatible, copier `.env.example` vers `.env`, puis renseigner les variables nécessaires. Ne jamais publier `.env` ni une clé API.
 
----
+## Édition statique (HTML/CSS/JavaScript seulement)
 
-## 📡 API principales
+Le dossier `static-only/` est une version distincte sans Node.js, npm, API ni serveur :
+- Ouvrir `static-only/index.html` directement dans le navigateur.
+- Le catalogue de 131 offres est embarqué dans `static-only/data.js`.
+- Recherche, catégories, villes, favoris, connexion démo et réservations simulées sont gérés côté navigateur.
+- Favoris, profil et réservations sont conservés seulement dans le `localStorage` de ce navigateur/PC. Ils ne sont ni partagés entre personnes ni synchronisés.
+- La connexion est fictive; aucune réservation ou paiement n'est envoyé à un établissement.
 
-| Méthode | Route | Rôle |
-| --- | --- | --- |
-| POST | `/api/auth/login` | connexion démo par email |
-| GET | `/api/listings?category=&city=&maxPrice=&q=` | catalogue |
-| GET/POST/PUT | `/api/listings` , `/api/listings/mine` | offres (partenaire) |
-| POST | `/api/bookings` | réservation → QR |
-| POST | `/api/bookings/checkin` | validation check-in (partenaire) |
-| GET/POST | `/api/messages` | messagerie |
-| POST | `/api/reviews` | avis (après check-in) |
-| GET/POST/PUT | `/api/partners` , `/api/partners/:id/status` | partenaires + validation |
-| GET/PUT | `/api/settings/:key` , `/api/settings/analytics` | toggles + analytics |
-| POST | `/api/chat` | assistant IA |
+Cette édition statique ne remplace pas le serveur complet à la racine : elle sert quand on veut uniquement les fichiers HTML, CSS et JavaScript.
 
----
+### Deuxième design statique
 
-## ➕ Pistes d’extension
-- Paiement réel (Stripe) à la place de la réservation mock.
-- Auth JWT + rôles serveur.
-- Database (Postgres/SQLite) à la place du JSON.
-- Carte Leaflet + tuiles vectorielles (hors-ligne via tuiles pré-cacheés dans le SW).
-- Notifications push (réservation confirmée, message reçu).
-
-## 📄 Licence
-MIT — projet de démonstration.
+`static-alt/` est une variante visuelle éditoriale (même mauve), indépendante et ouvrable par double-clic sur `static-alt/index.html`. Elle reprend les mêmes données et interactions navigateur/localStorage que `static-only/`.
