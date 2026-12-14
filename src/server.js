@@ -10,6 +10,7 @@ import reviewsRouter from './routes/reviews.js';
 import partnersRouter from './routes/partners.js';
 import settingsRouter from './routes/settings.js';
 import chatRouter from './routes/chat.js';
+import placesRouter from './routes/places.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -44,6 +45,7 @@ app.use('/api/reviews', reviewsRouter);
 app.use('/api/partners', partnersRouter);
 app.use('/api/settings', settingsRouter);
 app.use('/api', chatRouter); // exposes /api/chat and /api/suggestions
+app.use('/api', placesRouter); // public, on-demand Google Places search
 
 // SPA-ish fallback to home (keeps deep links working)
 app.get('*', (req, res, next) => {

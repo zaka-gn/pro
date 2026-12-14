@@ -27,6 +27,11 @@ function esc(value = '') {
 }
 function formatPrice(value) { return `${Number(value || 0).toLocaleString('fr-FR')} MAD`; }
 function imagePath(item) { return `../public${item.image || ''}`; }
+function mapsSearchUrl(category, city = '') {
+  const phrase = { hotel: 'hotels and riads', activity: 'tourist attractions and activities', cafe: 'cafes and restaurants', all: 'tourist places' }[category] || 'tourist places';
+  const query = `${phrase}${city ? ` in ${city}` : ''}, Morocco`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
 function title(item) { return esc(item.title); }
 function getListing(id) { return LISTINGS.find((item) => item.id === id); }
 function toast(message) {
@@ -78,10 +83,11 @@ function catalogPage(category) {
   const heading = categoryFilter === 'all' ? 'Toutes les expériences' : categoryNames[categoryFilter];
   return `<div class="container"><div class="section-head"><div><h2>${esc(heading)}</h2><p>${matches.length} idées pour votre prochain séjour au Maroc</p></div></div>
     <div class="filters"><div class="field"><label for="filter-search">Recherche</label><input id="filter-search" value="${esc(state.query)}" placeholder="Nom, ville, expérience…"></div>
-      <div class="field"><label for="filter-city">Ville</label><select id="filter-city"><option value="">Toutes les villes</option>${cities.map((city) => `<option value="${esc(city)}" ${city === state.city ? 'selected' : ''}>${esc(city)}</option>`).join('')}</select></div>
+      <div class="field"><label for="filter-city">Ville (toute ville du Maroc)</label><input id="filter-city" list="morocco-cities" value="${esc(state.city)}" placeholder="Ex. Oujda, Dakhla, Ifrane…"><datalist id="morocco-cities">${cities.map((city) => `<option value="${esc(city)}">`).join('')}</datalist></div>
       ${category === 'all' ? `<div class="field"><label for="filter-category">Catégorie</label><select id="filter-category"><option value="all">Tout</option>${Object.entries(categoryNames).map(([key, val]) => `<option value="${key}" ${state.category === key ? 'selected' : ''}>${esc(val)}</option>`).join('')}</select></div>` : ''}
       <div class="field"><label>&nbsp;</label><button class="btn secondary" data-reset>Réinitialiser</button></div></div>
-    ${matches.length ? `<div class="grid">${matches.map(listingCard).join('')}</div>` : `<div class="empty">Aucun résultat. Essayez une autre ville ou recherche.</div>`}</div>`;
+    <p class="maps-discovery">Vous ne trouvez pas ce que vous cherchez ? <a class="btn secondary" href="${mapsSearchUrl(categoryFilter === 'all' ? 'all' : categoryFilter, state.city)}" target="_blank" rel="noopener noreferrer">Explorer sur Google Maps ↗</a><small>Recherche externe; les lieux trouvés ne sont pas des partenaires vérifiés To You.</small></p>
+    ${matches.length ? `<div class="grid">${matches.map(listingCard).join('')}</div>` : `<div class="empty">Aucun résultat dans le catalogue To You${state.city ? ` pour ${esc(state.city)}` : ''}. Essayez une autre recherche ou ouvrez Google Maps.</div>`}</div>`;
 }
 function detailPage(id) {
   const item = getListing(id); if (!item) return `<div class="container"><div class="empty">Cette offre est introuvable. <button class="text-button" data-view="home">Retour à l'accueil</button></div></div>`;
@@ -102,10 +108,10 @@ function tripsPage() {
     ${rows.length ? `<div>${rows.map(({ booking, item }) => `<div class="list-row"><img src="${esc(imagePath(item))}" alt=""><div class="grow"><b>${title(item)}</b><div class="card-title">${esc(item.city)} · ${esc(booking.date)}</div></div><span class="badge">${esc(booking.code)}</span></div>`).join('')}</div>` : `<div class="empty">Pas encore de réservation sur cet appareil.</div>`}</div>`;
 }
 function companiesPage() {
-  const partners = [...new Set(LISTINGS.map((item) => item.partner_name).filter(Boolean))].slice(0, 45);
-  return `<div class="container"><div class="section-head"><div><h2>Partenaires au Maroc</h2><p>Opérateurs et établissements présents dans le catalogue.</p></div></div><div class="grid">${partners.map((partner) => {
-    const item = LISTINGS.find((listing) => listing.partner_name === partner);
-    return `<article class="card" data-open="${esc(item.id)}"><div class="card-image"><img src="${esc(imagePath(item))}" alt="${esc(partner)}" loading="lazy"></div><div class="card-meta"><strong>${esc(partner)}</strong></div><p class="card-title">${esc(item.city)} · ${esc(categoryNames[item.category])}</p></article>`;
+  const partners = [...new Set(LISTINGS.filter((item) => item.category === 'hotel').map((item) => item.partner_name).filter(Boolean))].slice(0, 45);
+  return `<div class="container"><div class="section-head"><div><h2>Hôtels & Riads partenaires</h2><p>Établissements d’hébergement du catalogue To You.</p></div></div><div class="grid">${partners.map((partner) => {
+    const item = LISTINGS.find((listing) => listing.category === 'hotel' && listing.partner_name === partner);
+    return `<article class="card" data-open="${esc(item.id)}"><div class="card-image"><img src="${esc(imagePath(item))}" alt="${esc(partner)}" loading="lazy"></div><div class="card-meta"><strong>${esc(partner)}</strong></div><p class="card-title">${esc(item.city)} · Hôtel & Riad</p></article>`;
   }).join('')}</div></div>`;
 }
 function partnerPage() {
@@ -130,7 +136,6 @@ function render() {
   else if (['hotel', 'activity', 'cafe'].includes(state.view)) app.innerHTML = catalogPage(state.view);
   else if (state.view === 'all') app.innerHTML = catalogPage('all');
   else if (state.view === 'trips') app.innerHTML = tripsPage();
-  else if (state.view === 'companies') app.innerHTML = companiesPage();
   else if (state.view === 'partner') app.innerHTML = partnerPage();
   else if (state.view === 'admin') app.innerHTML = adminPage();
   else if (state.view === 'wishlist') app.innerHTML = wishlistPage();

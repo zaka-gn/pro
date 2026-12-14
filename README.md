@@ -52,6 +52,12 @@ node smoke_test.mjs
 
 Le script vérifie que les modules front-end se chargent dans son environnement de test simulé.
 
+## GitHub Pages et découverte en direct
+
+La page GitHub Pages de ce dépôt est statique : elle ne peut pas exécuter Express ni protéger une clé secrète. La racine redirige donc vers `static-only/`, une édition navigateur autonome avec le catalogue local, catégories séparées, favoris et réservations de démonstration conservés dans le navigateur. Dans chaque catégorie, le bouton Google Maps ouvre une recherche externe pour la ville saisie; ces résultats ne sont pas des partenaires To You vérifiés.
+
+Pour la version complète avec serveur, lancer Node.js avec `npm install` puis `npm start`. Celle-ci inclut une recherche en direct Google Places via le serveur; elle est optionnelle et nécessite Google Places API (New), facturation et une clé restreinte configurée côté serveur dans `.env` sous `GOOGLE_PLACES_API_KEY`. Ne jamais placer cette clé dans le code navigateur ou dans GitHub. Les résultats Google sont limités par requête, ne sont pas enregistrés dans le catalogue, et ne forment pas un inventaire exhaustif du Maroc.
+
 ## IA facultative
 
 Sans configuration, le serveur fonctionne avec son moteur hors-ligne. Pour configurer un fournisseur compatible, copier `.env.example` vers `.env`, puis renseigner les variables nécessaires. Ne jamais publier `.env` ni une clé API.

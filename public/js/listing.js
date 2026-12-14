@@ -15,12 +15,19 @@ async function load() {
     const l = await api('GET', `/api/listings/${id}`, null, { auth: false });
     const unit = l.category === 'hotel' ? t('common.perNight') : (l.category === 'activity' ? t('common.perPerson') : '');
     const wished = isWishlisted(l.id);
+    const galleryImages = [...new Set([...(Array.isArray(l.gallery_images) ? l.gallery_images : []), l.image].filter(Boolean))];
+    const gallery = galleryImages.length ? `
+      <div class="listing-gallery" aria-label="Photos de ${l.title}">
+        <div class="detail-media listing-gallery-main">
+          <img id="gallery-main-image" src="${galleryImages[0]}" alt="${l.title} — photo 1 sur ${galleryImages.length}" />
+          ${galleryImages.length > 1 ? `<button class="gallery-arrow gallery-prev" type="button" aria-label="Photo précédente">‹</button><button class="gallery-arrow gallery-next" type="button" aria-label="Photo suivante">›</button><span class="gallery-count" id="gallery-count">1 / ${galleryImages.length}</span>` : ''}
+        </div>
+        ${galleryImages.length > 1 ? `<div class="gallery-thumbnails" aria-label="Choisir une photo">${galleryImages.map((src, index) => `<button class="gallery-thumb${index === 0 ? ' active' : ''}" type="button" data-gallery-index="${index}" aria-label="Afficher photo ${index + 1}"><img src="${src}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
+      </div>` : '<div class="detail-media"><span class="media-emoji">📍</span></div>';
     root.innerHTML = `
       <div class="detail">
         <div>
-          <div class="detail-media">
-          <img src="${l.image || ''}" alt="${l.title}" loading="lazy" onerror="this.style.display='none';" />
-        </div>
+          ${gallery}
           <h1>${l.title}</h1>
           <div class="card-meta" style="margin-top:8px">📍 ${l.city} · ${catLabel(l.category)} ${l.rating_avg ? '· ' + starsHTML(l.rating_avg) : ''}</div>
           <h3 style="margin-top:18px" data-i18n="listing.about">À propos</h3>
@@ -41,11 +48,30 @@ async function load() {
         </div>
       </div>`;
     applyI18n();
+    wireGallery(galleryImages, l.title);
     loadReviews(l.id);
     wireActions(l);
   } catch {
     root.innerHTML = `<div class="empty">Offre introuvable.</div>`;
   }
+}
+
+function wireGallery(images, title) {
+  if (images.length < 2) return;
+  let current = 0;
+  const main = document.getElementById('gallery-main-image');
+  const count = document.getElementById('gallery-count');
+  const thumbs = [...document.querySelectorAll('.gallery-thumb')];
+  const show = (index) => {
+    current = (index + images.length) % images.length;
+    main.src = images[current];
+    main.alt = `${title} — photo ${current + 1} sur ${images.length}`;
+    count.textContent = `${current + 1} / ${images.length}`;
+    thumbs.forEach((button, i) => button.classList.toggle('active', i === current));
+  };
+  document.querySelector('.gallery-prev').addEventListener('click', () => show(current - 1));
+  document.querySelector('.gallery-next').addEventListener('click', () => show(current + 1));
+  thumbs.forEach((button) => button.addEventListener('click', () => show(Number(button.dataset.galleryIndex))));
 }
 
 function wireActions(l) {

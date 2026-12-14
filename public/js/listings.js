@@ -20,7 +20,7 @@ let all = [];
 let partnerCompanies = [];
 const partnerDirectory = document.getElementById('partner-directory');
 const partnerCity = document.getElementById('partner-city');
-const partnerCategory = document.getElementById('partner-category');
+const partnerCategory = document.getElementById('partner-category'); // Optional on pages with a category selector
 
 async function initCities() {
   try {
@@ -35,8 +35,9 @@ async function loadPartnerDirectory() {
   if (!partnerDirectory) return;
   try {
     const { companies = [] } = await api('GET', '/api/partners/companies', null, { auth: false });
-    partnerCompanies = companies;
-    const cities = [...new Set(companies.map((company) => company.city))].sort();
+    // The partner directory is merged into Hotels & Riads, so show lodging only.
+    partnerCompanies = companies.filter((company) => company.category === 'hotel');
+    const cities = [...new Set(partnerCompanies.map((company) => company.city))].sort();
     partnerCity.innerHTML = `<option value="">Toutes les villes</option>` + cities.map((city) => `<option value="${city}">${city}</option>`).join('');
     renderPartnerDirectory();
   } catch {
@@ -47,13 +48,12 @@ async function loadPartnerDirectory() {
 function renderPartnerDirectory() {
   if (!partnerDirectory) return;
   const city = partnerCity.value;
-  const category = partnerCategory.value;
-  const companies = partnerCompanies.filter((company) => (!city || company.city === city) && (!category || company.category === category));
+  const companies = partnerCompanies.filter((company) => !city || company.city === city);
   if (!companies.length) {
     partnerDirectory.innerHTML = '<div class="empty">Aucun partenaire ne correspond à ces filtres.</div>';
     return;
   }
-  const labels = { hotel: 'Hôtel & Riad', activity: 'Activité', cafe: 'Café & Resto' };
+  const labels = { hotel: 'Hôtel & Riad' };
   partnerDirectory.innerHTML = companies.map((company) => {
     const offers = (company.offers || []).map((offer) => `<a class="partner-offer" href="listing.html?id=${offer.id}">${offer.title} · ${Number(offer.price_mad || 0).toLocaleString('fr-FR')} MAD</a>`).join('');
     return `<article class="partner-card">
@@ -101,7 +101,7 @@ window.addEventListener('toyou:currency', applyFilters);
 const initialQ = new URLSearchParams(location.search).get('q');
 if (initialQ) q.value = initialQ;
 
-if (partnerCity && partnerCategory) [partnerCity, partnerCategory].forEach((field) => field.addEventListener('input', renderPartnerDirectory));
+if (partnerCity) partnerCity.addEventListener('input', renderPartnerDirectory);
 initCities();
 load();
 loadPartnerDirectory();
