@@ -2,7 +2,7 @@
 // Network-first for code (HTML/JS/CSS) so users always get fresh assets;
 // cache-first for images/fonts; API is network-only with offline fallback.
 
-const CACHE = 'toyou-v4';
+const CACHE = 'toyou-v8';
 const SHELL = [
   '/',
   '/index.html',
@@ -15,7 +15,6 @@ const SHELL = [
   '/partner.html',
   '/admin.html',
   '/login.html',
-  '/companies.html',
   '/css/theme.css',
   '/css/components.css',
   '/js/i18n.js',
@@ -30,10 +29,13 @@ const SHELL = [
   '/js/partner.js',
   '/js/admin.js',
   '/js/login.js',
-  '/js/companies.js',
   '/js/chatbot.js',
   '/manifest.json',
-  '/icon.svg'
+  '/icon.svg',
+  '/img/to-you-symbol.png',
+  '/img/to-you-wordmark.png',
+  '/img/e/l_demo_2.jpg',
+  '/img/elysium-dinner-show.jpeg'
 ];
 
 self.addEventListener('install', (e) => {
