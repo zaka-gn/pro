@@ -13,6 +13,10 @@
   <div id="app-header"></div>
   <main class="page container" data-category="activity" data-title-key="nav.activities">
     <div class="section-head"><h2 id="page-title"></h2></div>
+    <aside class="activity-link-card">
+      <div><span class="activity-link-label">Guide partenaire · Activités</span><h2>Guide Movocco</h2><p>Consultez le guide Movocco pour découvrir ses activités et obtenir les informations directement auprès du partenaire.</p></div>
+      <a class="btn btn-mauve" href="https://movocco.vercel.app/">Ouvrir le guide ↗</a>
+    </aside>
     <div class="filters">
       <div class="field"><label data-i18n="common.city">Ville</label><select id="f-city"></select></div>
       <div class="field"><label data-i18n="common.budget">Budget max</label><input id="f-budget" type="number" min="0" placeholder="MAD" /></div>
@@ -22,5 +26,6 @@
     <div class="grid" id="results"></div>
   </main>
   <script type="module" src="/js/listings.js"></script>
+  <script type="module" src="/js/places-search.js"></script>
 </body>
 </html>

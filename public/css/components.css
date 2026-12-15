@@ -42,7 +42,38 @@
 /* Detail page */
 .detail { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: start; }
 .detail-media { height: 320px; border-radius: var(--radius); background: linear-gradient(135deg, var(--mauve-l), #fff); display: grid; place-items: center; font-size: 120px; overflow: hidden; }
+.places-discovery { margin: 34px 0; padding: 24px; border: 1px solid var(--border); border-radius: 18px; background: linear-gradient(135deg,#fff,#faf7ff); }
+.places-discovery-head h2 { margin: 4px 0; }
+.places-discovery-head p { margin: 6px 0 16px; color: var(--muted); font-size: 13px; }
+.places-kicker { color: var(--mauve-d); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.places-search-form { display: flex; align-items: end; gap: 12px; }
+.places-search-form label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+.places-search-form input { min-width: 0; flex: 1; height: 46px; padding: 0 14px; border: 1px solid var(--border); border-radius: 11px; background: #fff; }
+.places-search-status { min-height: 20px; margin: 12px 0; color: var(--muted); font-size: 13px; }
+.places-results { grid-template-columns: repeat(auto-fill,minmax(230px,1fr)); gap: 14px; }
+.places-result-card { display: flex; flex-direction: column; min-width: 0; padding: 16px; border: 1px solid var(--border); border-radius: 14px; background: #fff; box-shadow: 0 4px 14px #19102a0a; }
+.places-result-card h3 { margin: 5px 0; font-size: 17px; }
+.places-result-card p { flex: 1; margin: 4px 0 10px; color: var(--muted); font-size: 13px; }
+.places-result-type { color: var(--mauve-d); font-size: 11px; font-weight: 700; }
+.places-result-meta,.places-result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 9px; font-size: 12px; }
+.places-result-actions { margin: 12px 0; }
+.places-result-actions .btn { font-size: 12px; }
+.places-result-card small { color: var(--muted); font-size: 10px; line-height: 1.4; }
+.places-result-card a:not(.btn) { color: var(--mauve-d); }
+.places-rating { color: #805400; }
+@media(max-width:600px) { .places-discovery { padding: 16px; } .places-search-form { align-items: stretch; flex-direction: column; } .places-search-form .btn { width: 100%; } }
 .detail-media img { width: 100%; height: 100%; object-fit: cover; }
+.listing-gallery { margin-bottom: 14px; }
+.listing-gallery-main { position: relative; height: clamp(260px, 35vw, 430px); }
+.gallery-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 1; width: 42px; height: 42px; border: 0; border-radius: 50%; background: rgba(255,255,255,.94); color: var(--mauve); font-size: 30px; line-height: 1; box-shadow: 0 2px 12px #0002; cursor: pointer; }
+.gallery-prev { left: 14px; }
+.gallery-next { right: 14px; }
+.gallery-count { position: absolute; right: 14px; bottom: 14px; padding: 6px 11px; border-radius: 20px; background: #17121dcc; color: #fff; font-size: 13px; }
+.gallery-thumbnails { display: flex; gap: 9px; overflow-x: auto; padding: 10px 2px 4px; }
+.gallery-thumb { flex: 0 0 88px; height: 64px; padding: 0; overflow: hidden; border: 2px solid transparent; border-radius: 9px; background: var(--mauve-l); cursor: pointer; }
+.gallery-thumb.active { border-color: var(--mauve); }
+.gallery-thumb img { width: 100%; height: 100%; object-fit: cover; }
+@media(max-width:700px) { .listing-gallery-main { height: 260px; } .gallery-thumb { flex-basis: 72px; height: 54px; } }
 .detail-media .media-emoji { font-size: 120px; }
 
 /* Tabs */
@@ -145,3 +176,53 @@ body[dir="rtl"] .chat-panel { right: auto; left: 24px; }
 .f-links a:hover { color: var(--mauve-d); }
 .f-rights { color: var(--muted); font-size: 13px; }
 body[dir="rtl"] .f-links a { margin-right: 0; margin-left: 16px; }
+
+/* Discovery cards: large landscape photos, light metadata, no heavy card frame. */
+.listing-card {
+  border: 0; box-shadow: none; overflow: visible; background: transparent;
+}
+.listing-card:hover { transform: none; box-shadow: none; border-color: transparent; }
+.listing-card .card-media { height: auto; aspect-ratio: 1.18; border-radius: 15px; background: var(--mauve-l); }
+.listing-card .card-media img { transition: transform .22s ease; }
+.listing-card:hover .card-media img { transform: scale(1.025); }
+.listing-card .card-body { padding: 11px 1px 4px; gap: 5px; }
+.listing-card .card-cat { display: none; }
+.listing-card .card-title { font-size: 14px; font-weight: 700; line-height: 1.35; }
+.listing-card .card-meta { font-size: 13px; }
+.listing-card .card-foot { padding-top: 5px; }
+.listing-card .price { font-size: 14px; }
+.listing-card .btn { padding: 8px 14px !important; font-size: 13px; }
+
+/* Partner directory integrated into the Hôtels & Riads catalogue page. */
+.hotel-partners { margin-top: 58px; padding-top: 8px; }
+.partner-card { display: flex; flex-direction: column; overflow: hidden; min-width: 0; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.partner-card-image { display: block; height: 185px; overflow: hidden; background: var(--mauve-l); }
+.partner-card-image img { width: 100%; height: 100%; object-fit: cover; }
+.partner-card-body { padding: 14px 16px 17px; }
+.partner-card-category { color: var(--mauve-d); font-size: 11px; font-weight: 750; text-transform: uppercase; letter-spacing: .5px; }
+.partner-card h3 { margin-top: 5px; font-size: 16px; }
+.partner-card p { color: var(--muted); font-size: 13px; margin-top: 5px; }
+.partner-offers { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.partner-offer { border-radius: 999px; padding: 6px 9px; background: var(--mauve-l); color: var(--mauve-d); font-size: 11px; }
+.partner-offers > span { color: var(--muted); font-size: 12px; }
+
+/* Featured external restaurant requested by the user on the Cafés & Restos page. */
+.featured-restaurant { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(300px,.85fr); overflow: hidden; margin: 18px 0 24px; border: 1px solid var(--border); border-radius: 20px; background: var(--white); box-shadow: var(--shadow); }
+.featured-restaurant-photo { display: block; min-height: 280px; background: var(--mauve-l); }
+.featured-restaurant-photo img { width: 100%; height: 100%; min-height: 280px; object-fit: cover; }
+.featured-restaurant-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(22px,4vw,42px); }
+.featured-restaurant-label { color: var(--mauve-d); font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+.featured-restaurant-copy h2 { margin-top: 9px; font-size: clamp(23px,3vw,32px); }
+.featured-restaurant-copy p { margin: 10px 0 20px; max-width: 48ch; color: var(--muted); line-height: 1.6; }
+@media (max-width: 700px) {
+  .featured-restaurant { grid-template-columns: 1fr; }
+  .featured-restaurant-photo, .featured-restaurant-photo img { min-height: 210px; max-height: 260px; }
+  .featured-restaurant-copy { padding: 20px; }
+}
+
+/* External activities partner shortcut — shown only on activities.html. */
+.activity-link-card { display: flex; align-items: center; justify-content: space-between; gap: 22px; margin: 14px 0 22px; padding: 22px 26px; border: 1px solid var(--mauve-l); border-radius: 18px; background: linear-gradient(110deg,#f5f0ff 0%,#fff 80%); }
+.activity-link-label { color: var(--mauve-d); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.activity-link-card h2 { margin-top: 5px; font-size: 23px; }
+.activity-link-card p { margin-top: 5px; color: var(--muted); font-size: 14px; }
+@media (max-width: 600px) { .activity-link-card { align-items: flex-start; flex-direction: column; padding: 18px; } }

@@ -9,21 +9,30 @@
   <link rel="stylesheet" href="/css/theme.css" />
   <link rel="stylesheet" href="/css/components.css" />
 </head>
-<body>
+<body class="home-page">
   <div id="app-header"></div>
   <main class="page container">
     <section class="hero">
-      <h1>Explorez le Maroc avec <span class="accent">to you</span></h1>
-      <p data-i18n="hero.sub">Hôtels & Riads, Activités et Cafés & Restos vérifiés — réservez en un clic, gardez vos billets QR même hors-ligne.</p>
-      <div class="hero-cta">
-        <a href="hotels.html" class="btn btn-mauve" data-i18n="hero.cta1">Explorer les hébergements</a>
-        <a href="activities.html" class="btn btn-ghost" data-i18n="hero.cta2">Idées d’activités</a>
-      </div>
+      <p class="hero-eyebrow">TO YOU · MOROCCO</p>
+      <h1>Découvrez le Maroc,<br /><span class="accent">sur mesure.</span></h1>
+      <p data-i18n="hero.sub">Hôtels, riads, activités et cafés vérifiés — réservations instantanées et itinéraire hors-ligne.</p>
+      <form class="home-search" id="home-search-form" role="search">
+        <label class="home-search-field"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Destination</span><select id="home-city"><option value="">Toutes les villes</option></select></label>
+        <label class="home-search-field"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Dates</span><input id="home-date" type="date" aria-label="Dates" /></label>
+        <label class="home-search-field home-search-guests"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6M18 15a5 5 0 0 1 3 4v1"/></svg>Voyageurs</span><select id="home-guests"><option value="1">1 voyageur</option><option value="2" selected>2 voyageurs</option><option value="3">3 voyageurs</option><option value="4">4 voyageurs</option><option value="5">5 voyageurs</option><option value="6">6 voyageurs</option></select></label>
+        <button type="submit" class="home-search-button">Rechercher</button>
+      </form>
+      <nav class="category-strip" aria-label="Explorer par catégorie">
+        <a href="hotels.html"><span data-i18n="nav.hotels">Hôtels & Riads</span></a>
+        <a href="activities.html"><span class="category-symbol">⌁</span><span data-i18n="nav.activities">Activités</span></a>
+        <a href="cafes.html"><span data-i18n="nav.cafes">Cafés & Restaurants</span></a>
+      </nav>
+      <p class="verified-note"><span class="verified-check">✓</span> 100% Partenaires vérifiés <span>•</span> Réservations instantanées</p>
     </section>
 
     <div class="section-head">
-      <h2 data-i18n="home.featured">Sélection du moment</h2>
-      <a href="hotels.html" data-i18n="home.viewAll">Tout voir</a>
+      <div><h2 data-i18n="home.featured">Sélection du moment</h2><p class="section-caption">Des adresses et expériences choisies dans tout le Maroc.</p></div>
+      <a href="activities.html" data-i18n="home.viewAll">Tout voir</a>
     </div>
     <div class="grid" id="featured"></div>
   </main>

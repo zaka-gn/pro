@@ -18,7 +18,7 @@ export function cardHTML(l) {
   const price = l.price_mad === 0 ? t('common.free') : `${t('common.from')} ${money(l.price_mad)} ${unit}`;
   const wish = isWishlisted(l.id) ? '♥' : '♡';
   return `
-  <article class="card" data-id="${l.id}">
+  <article class="card listing-card" data-id="${l.id}">
     <a href="listing.html?id=${l.id}" class="card-media">
       <img src="${l.image || ''}" alt="${l.title}" loading="lazy" onerror="this.style.display='none';" />
     </a>

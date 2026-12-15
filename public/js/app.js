@@ -13,11 +13,10 @@ function navLinks() {
   const page = currentPage();
   const link = (href, key) => `<a href="${href}" class="${page === href ? 'active' : ''}" data-i18n="${key}">${t(key)}</a>`;
   return `
-    ${link('index.html', 'nav.home')}
-    ${link('companies.html', 'nav.companies')}
     ${link('hotels.html', 'nav.hotels')}
     ${link('activities.html', 'nav.activities')}
-    ${link('cafes.html', 'nav.cafes')}`;
+    ${link('cafes.html', 'nav.cafes')}
+    ${link('trips.html', 'nav.trips')}`;
 }
 
 function headerHTML() {
@@ -52,8 +51,8 @@ function headerHTML() {
   <header class="header">
     <div class="container header-inner">
       <div class="nav-left">
-        <a href="index.html" class="logo">to<span class="dot">you</span></a>
-        <nav class="nav">${navLinks()}</nav>
+        <a href="index.html" class="logo logo-lockup" aria-label="to you Morocco — Accueil"><img class="logo-symbol" src="/img/to-you-symbol.png" alt="" /><img class="logo-wordmark" src="/img/to-you-wordmark.png" alt="to you Morocco" /></a>
+        <nav class="nav" id="primary-nav">${navLinks()}</nav>
       </div>
       <form class="search-pill" id="global-search" role="search">
         <input type="search" placeholder="${t('common.search')}" aria-label="${t('common.search')}" />
@@ -104,6 +103,13 @@ function bindHeader() {
     setCurrency(curSel.value);
     window.dispatchEvent(new CustomEvent('toyou:currency'));
   });
+
+  if (!window.__toyouHeaderScrollBound) {
+    const updateStickyHeader = () => document.querySelector('.home-page .header')?.classList.toggle('is-scrolled', window.scrollY > 18);
+    window.addEventListener('scroll', updateStickyHeader, { passive: true });
+    window.__toyouHeaderScrollBound = true;
+  }
+
   const avatar = document.getElementById('avatar-btn');
   if (avatar) avatar.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -164,7 +170,7 @@ export function initApp({ requireRole = null } = {}) {
   if ('serviceWorker' in navigator) {
     // ?v= busts intermediary caches; controllerchange auto-reloads once so
     // users immediately get the fresh app shell when the SW updates.
-    navigator.serviceWorker.register('/sw.js?v=4').catch(() => {});
+    navigator.serviceWorker.register('/sw.js?v=8').catch(() => {});
     let refreshed = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (refreshed) return;

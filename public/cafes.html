@@ -13,6 +13,17 @@
   <div id="app-header"></div>
   <main class="page container" data-category="cafe" data-title-key="nav.cafes">
     <div class="section-head"><h2 id="page-title"></h2></div>
+    <article class="featured-restaurant">
+      <a class="featured-restaurant-photo" href="https://zaka-gn.github.io/Elysium/" aria-label="Visiter le site Elysium Dinner Show">
+        <img src="/img/elysium-dinner-show.jpeg" alt="Salle du Elysium Dinner Show à Agadir" />
+      </a>
+      <div class="featured-restaurant-copy">
+        <span class="featured-restaurant-label">À découvrir · Agadir</span>
+        <h2>Elysium Dinner Show</h2>
+        <p>Dîner, musique et spectacle à Agadir. Consultez le menu et les informations de réservation sur le site de l’établissement.</p>
+        <a class="btn btn-mauve" href="https://zaka-gn.github.io/Elysium/">Voir le menu & le site ↗</a>
+      </div>
+    </article>
     <div class="filters">
       <div class="field"><label data-i18n="common.city">Ville</label><select id="f-city"></select></div>
       <div class="field"><label data-i18n="common.budget">Budget max</label><input id="f-budget" type="number" min="0" placeholder="MAD" /></div>
@@ -22,5 +33,6 @@
     <div class="grid" id="results"></div>
   </main>
   <script type="module" src="/js/listings.js"></script>
+  <script type="module" src="/js/places-search.js"></script>
 </body>
 </html>

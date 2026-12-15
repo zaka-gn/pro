@@ -8,6 +8,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export const config = {
   port: Number(process.env.PORT || 3000),
+  googlePlacesApiKey: process.env.GOOGLE_PLACES_API_KEY || '',
   rootDir: path.join(__dirname, '..'),
   dataDir: path.join(__dirname, 'data'),
   // Optional LLM for the floating AI assistant (falls back to offline engine).

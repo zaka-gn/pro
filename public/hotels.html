@@ -20,7 +20,16 @@
       <div class="field"><label>&nbsp;</label><button class="btn btn-mauve" id="f-reset">Reset</button></div>
     </div>
     <div class="grid" id="results"></div>
+
+    <section class="hotel-partners" id="entreprises">
+      <div class="section-head"><div><h2>Hôtels & Riads partenaires</h2><p>Découvrez les établissements d’hébergement partenaires au Maroc.</p></div></div>
+      <div class="filters">
+        <div class="field"><label for="partner-city" data-i18n="common.city">Ville</label><select id="partner-city"><option value="">Toutes les villes</option></select></div>
+      </div>
+      <div class="grid" id="partner-directory"></div>
+    </section>
   </main>
   <script type="module" src="/js/listings.js"></script>
+  <script type="module" src="/js/places-search.js"></script>
 </body>
 </html>
