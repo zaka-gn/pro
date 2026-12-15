@@ -81,7 +81,9 @@ function catalogPage(category) {
     && (!state.city || item.city === state.city)
     && (`${item.title} ${item.city} ${item.description || ''}`).toLocaleLowerCase().includes(state.query.toLocaleLowerCase()));
   const heading = categoryFilter === 'all' ? 'Toutes les expériences' : categoryNames[categoryFilter];
+  const categoryHighlight = categoryFilter === 'activity' ? `<aside class="category-highlight"><div><span>Guide partenaire · Activités</span><h3>Guide Movocco</h3><p>Consultez le guide d’activités du partenaire.</p></div><a class="btn" href="https://movocco.vercel.app/" target="_blank" rel="noopener noreferrer">Ouvrir le guide ↗</a></aside>` : categoryFilter === 'cafe' ? `<article class="cafe-highlight"><a href="https://zaka-gn.github.io/Elysium/" target="_blank" rel="noopener noreferrer"><img src="../public/img/elysium-dinner-show.jpeg" alt="Elysium Dinner Show à Agadir" loading="lazy"></a><div><span>À découvrir · Agadir</span><h3>Elysium Dinner Show</h3><p>Dîner, musique et spectacle à Agadir. Consultez le site officiel pour le menu et les informations de réservation.</p><a class="btn" href="https://zaka-gn.github.io/Elysium/" target="_blank" rel="noopener noreferrer">Voir le menu & le site ↗</a></div></article>` : '';
   return `<div class="container"><div class="section-head"><div><h2>${esc(heading)}</h2><p>${matches.length} idées pour votre prochain séjour au Maroc</p></div></div>
+    ${categoryHighlight}
     <div class="filters"><div class="field"><label for="filter-search">Recherche</label><input id="filter-search" value="${esc(state.query)}" placeholder="Nom, ville, expérience…"></div>
       <div class="field"><label for="filter-city">Ville (toute ville du Maroc)</label><input id="filter-city" list="morocco-cities" value="${esc(state.city)}" placeholder="Ex. Oujda, Dakhla, Ifrane…"><datalist id="morocco-cities">${cities.map((city) => `<option value="${esc(city)}">`).join('')}</datalist></div>
       ${category === 'all' ? `<div class="field"><label for="filter-category">Catégorie</label><select id="filter-category"><option value="all">Tout</option>${Object.entries(categoryNames).map(([key, val]) => `<option value="${key}" ${state.category === key ? 'selected' : ''}>${esc(val)}</option>`).join('')}</select></div>` : ''}
@@ -91,7 +93,9 @@ function catalogPage(category) {
 }
 function detailPage(id) {
   const item = getListing(id); if (!item) return `<div class="container"><div class="empty">Cette offre est introuvable. <button class="text-button" data-view="home">Retour à l'accueil</button></div></div>`;
-  return `<div class="container detail"><div><img class="detail-photo" src="${esc(imagePath(item))}" alt="${title(item)}"><h1>${title(item)}</h1>
+  const galleryImages = [...new Set([...(Array.isArray(item.gallery_images) ? item.gallery_images : []), item.image].filter(Boolean))];
+  const gallery = galleryImages.length ? `<div class="static-gallery"><img class="detail-photo" data-gallery-main src="../public${esc(galleryImages[0])}" alt="${title(item)} — photo 1 sur ${galleryImages.length}">${galleryImages.length > 1 ? `<div class="static-gallery-controls"><button class="btn secondary" data-gallery-step="-1" aria-label="Photo précédente">‹</button><span data-gallery-count>1 / ${galleryImages.length}</span><button class="btn secondary" data-gallery-step="1" aria-label="Photo suivante">›</button></div><div class="static-gallery-thumbs">${galleryImages.map((src, index) => `<button class="static-gallery-thumb${index === 0 ? ' active' : ''}" data-gallery-index="${index}" aria-label="Afficher photo ${index + 1}"><img src="../public${esc(src)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}</div>` : '';
+  return `<div class="container detail"><div>${gallery}<h1>${title(item)}</h1>
     <p class="card-meta">${esc(item.city)} · ${esc(categoryNames[item.category])} · ★ ${Number(item.rating_avg || 4.7).toFixed(1)}</p>
     <p class="description">${esc(item.description || 'Découvrez cette expérience marocaine et profitez d’un moment inoubliable avec un partenaire local.')}</p>
     <h3>Votre expérience</h3><p>${(item.amenities || []).slice(0, 8).map((amenity) => `<span class="badge">${esc(amenity)}</span> `).join('')}</p>
@@ -140,10 +144,28 @@ function render() {
   else if (state.view === 'admin') app.innerHTML = adminPage();
   else if (state.view === 'wishlist') app.innerHTML = wishlistPage();
   else app.innerHTML = homePage();
+  if (detailMatch) wireStaticGallery(decodeURIComponent(detailMatch[1]));
   document.documentElement.lang = state.language;
   document.documentElement.dir = state.language === 'ar' ? 'rtl' : 'ltr';
   $('#account-button').textContent = state.user ? state.user.name : 'Connexion';
 }
+function wireStaticGallery(id) {
+  const item = getListing(id);
+  const images = [...new Set([...(Array.isArray(item?.gallery_images) ? item.gallery_images : []), item?.image].filter(Boolean))];
+  if (images.length < 2) return;
+  let current = 0;
+  const show = (index) => {
+    current = (index + images.length) % images.length;
+    const main = $('[data-gallery-main]');
+    main.src = `../public${images[current]}`;
+    main.alt = `${title(item)} — photo ${current + 1} sur ${images.length}`;
+    $('[data-gallery-count]').textContent = `${current + 1} / ${images.length}`;
+    document.querySelectorAll('[data-gallery-index]').forEach((button, i) => button.classList.toggle('active', i === current));
+  };
+  document.querySelectorAll('[data-gallery-step]').forEach((button) => button.addEventListener('click', () => show(current + Number(button.dataset.galleryStep))));
+  document.querySelectorAll('[data-gallery-index]').forEach((button) => button.addEventListener('click', () => show(Number(button.dataset.galleryIndex))));
+}
+
 function showLogin(role = 'tourist') {
   const labels = { tourist: 'Voyageur', partner: 'Partenaire', admin: 'Administrateur' };
   dialog.innerHTML = `<form method="dialog" class="modal-content" id="login-form"><button class="modal-close" value="cancel" aria-label="Fermer">×</button><h2>Bienvenue sur to you</h2><p>Connexion de démonstration, sans compte en ligne.</p>
