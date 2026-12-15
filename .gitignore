@@ -5,3 +5,6 @@ node_modules/
 coverage/
 data/db.json
 image-search/
+
+# Local downloadable archive; keep binaries out of the repository
+to-you-project-pc.zip
