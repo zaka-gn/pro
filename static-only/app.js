@@ -10,7 +10,7 @@ const dialog = $('#modal');
 const cities = [...new Set(LISTINGS.map((item) => item.city))].sort((a, b) => a.localeCompare(b, 'fr'));
 const categoryNames = { hotel: 'Hôtels & Riads', activity: 'Activités', cafe: 'Cafés & Restos' };
 const state = {
-  view: 'home', query: '', city: '', category: 'all',
+  view: 'home', query: '', city: '', category: 'all', date: '', guests: '2',
   language: localStorage.getItem('ty-language') || 'fr',
   user: readStore('ty-user', null),
   wish: readStore('ty-wish', []),
@@ -58,13 +58,13 @@ function section(titleText, items, linkView = 'activity') {
     <div class="grid">${items.slice(0, 4).map(listingCard).join('')}</div></section>`;
 }
 function searchForm() {
-  return `<form id="search-form" class="searchbar"><input id="search-query" placeholder="Que souhaitez-vous découvrir ?" value="${esc(state.query)}" aria-label="Recherche">
-  <select id="search-city" aria-label="Choisir une ville"><option value="">Toutes les villes</option>${cities.map((city) => `<option ${city === state.city ? 'selected' : ''}>${esc(city)}</option>`).join('')}</select>
-  <button class="btn" type="submit">Rechercher</button></form>`;
+  return `<form id="search-form" class="searchbar" role="search"><label class="search-field"><span>⌖ Destination</span><input id="search-city" list="home-cities" placeholder="Ville" value="${esc(state.city)}" aria-label="Destination"><datalist id="home-cities">${cities.map((city) => `<option value="${esc(city)}">`).join('')}</datalist></label>
+  <label class="search-field"><span>▦ Dates</span><input id="search-date" type="date" aria-label="Dates"></label>
+  <label class="search-field search-guests"><span>♙ Voyageurs</span><select id="search-guests" aria-label="Voyageurs"><option value="1">1 voyageur</option><option value="2" selected>2 voyageurs</option><option value="3">3 voyageurs</option><option value="4">4 voyageurs</option><option value="5">5 voyageurs</option><option value="6">6 voyageurs</option></select></label>
+  <button class="btn search-submit" type="submit">Rechercher</button></form>`;
 }
 function homePage() {
-  const popular = LISTINGS.filter((item) => ['Marrakech', 'Agadir', 'Essaouira', 'Merzouga'].includes(item.city));
-  return `<div class="container"><section class="hero"><h1>Le Maroc vous attend.</h1><p>Des riads de charme aux aventures dans le désert, trouvez votre prochaine expérience marocaine.</p>${searchForm()}</section>
+  return `<div class="container"><section class="hero"><p class="hero-eyebrow">TO YOU · MOROCCO</p><h1>Découvrez le Maroc,<br><span>sur mesure.</span></h1><p>Hôtels & Riads, Activités et Cafés & Restos vérifiés — réservez en un clic, gardez vos billets QR même hors-ligne.</p>${searchForm()}</section>
     <div class="chips">${['Marrakech', 'Agadir', 'Essaouira', 'Merzouga', 'Fès', 'Chefchaouen'].map((city) => `<button class="chip-button" data-city="${esc(city)}">${esc(city)}</button>`).join('')}</div>
     ${section('Séjours inoubliables', LISTINGS.filter((item) => item.category === 'hotel'), 'hotel')}
     ${section('Activités à vivre', LISTINGS.filter((item) => item.category === 'activity'), 'activity')}
@@ -78,7 +78,7 @@ function portalTeaser() {
 function catalogPage(category) {
   const categoryFilter = category === 'all' ? state.category : category;
   const matches = LISTINGS.filter((item) => (!categoryFilter || categoryFilter === 'all' || item.category === categoryFilter)
-    && (!state.city || item.city === state.city)
+    && (!state.city || item.city.toLocaleLowerCase().includes(state.city.toLocaleLowerCase()))
     && (`${item.title} ${item.city} ${item.description || ''}`).toLocaleLowerCase().includes(state.query.toLocaleLowerCase()));
   const heading = categoryFilter === 'all' ? 'Toutes les expériences' : categoryNames[categoryFilter];
   const categoryHighlight = categoryFilter === 'activity' ? `<aside class="category-highlight"><div><span>Guide partenaire · Activités</span><h3>Guide Movocco</h3><p>Consultez le guide d’activités du partenaire.</p></div><a class="btn" href="https://movocco.vercel.app/" target="_blank" rel="noopener noreferrer">Ouvrir le guide ↗</a></aside>` : categoryFilter === 'cafe' ? `<article class="cafe-highlight"><a href="https://zaka-gn.github.io/Elysium/" target="_blank" rel="noopener noreferrer"><img src="../public/img/elysium-dinner-show.jpeg" alt="Elysium Dinner Show à Agadir" loading="lazy"></a><div><span>À découvrir · Agadir</span><h3>Elysium Dinner Show</h3><p>Dîner, musique et spectacle à Agadir. Consultez le site officiel pour le menu et les informations de réservation.</p><a class="btn" href="https://zaka-gn.github.io/Elysium/" target="_blank" rel="noopener noreferrer">Voir le menu & le site ↗</a></div></article>` : '';
@@ -145,6 +145,7 @@ function render() {
   else if (state.view === 'wishlist') app.innerHTML = wishlistPage();
   else app.innerHTML = homePage();
   if (detailMatch) wireStaticGallery(decodeURIComponent(detailMatch[1]));
+  document.body.classList.toggle('home-view', state.view === 'home' && !detailMatch);
   document.documentElement.lang = state.language;
   document.documentElement.dir = state.language === 'ar' ? 'rtl' : 'ltr';
   $('#account-button').textContent = state.user ? state.user.name : 'Connexion';
@@ -199,7 +200,7 @@ document.addEventListener('click', (event) => {
 });
 document.addEventListener('submit', (event) => {
   if (event.target.id === 'search-form') {
-    event.preventDefault(); state.query = $('#search-query').value.trim(); state.city = $('#search-city').value; state.view = 'all'; render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    event.preventDefault(); state.city = $('#search-city').value.trim(); state.date = $('#search-date').value; state.guests = $('#search-guests').value; state.view = 'all'; render(); window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   if (event.target.id === 'login-form') {
     event.preventDefault(); state.user = { name: $('#demo-name').value.trim(), role: $('#demo-role').value }; saveStore('ty-user', state.user); dialog.close(); render(); toast('Profil de démonstration activé');
